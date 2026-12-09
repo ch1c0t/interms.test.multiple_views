@@ -1,6 +1,6 @@
 require "./interms.test.multiple_views/*"
 
-VERSION = "0.0.0"
+VERSION = "0.1.0"
 
 case ARGV.size
 when 1
@@ -14,4 +14,6 @@ when 1
   end
 end
 
-puts "interms.test.multiple_views is made with Crystal."
+require "../multiple_views"
+
+MultipleViews::Launcher.new(PROGRAM_NAME).run

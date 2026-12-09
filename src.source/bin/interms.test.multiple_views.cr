@@ -1,1 +1,3 @@
-puts "interms.test.multiple_views is made with Crystal."
+require "../multiple_views"
+
+MultipleViews::Launcher.new(PROGRAM_NAME).run
