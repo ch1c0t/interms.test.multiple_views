@@ -34,6 +34,9 @@ jobs:
       - name: Generate sources and build all executables
         run: bundle exec rake
 
+      - name: Verify generated sources are committed
+        run: git diff --ignore-all-space --ignore-blank-lines --exit-code -- src shard.yml
+
       - name: Run Crystal specs
         run: crystal spec
 
