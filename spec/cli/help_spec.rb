@@ -1,15 +1,14 @@
 require_relative 'helper'
 
-describe 'something with RSpec' do
-  it 'allows to test Crystal code with Ruby' do
-    expect(true).to be true
-    expect(false).to be false
-  end
-end
-
 describe 'cli' do
-  it 'prints a help message' do
-    stdout = cli '--help'
-    expect(stdout.first).to start_with 'interms.test.multiple_views is'
+  it 'prints a useful help message' do
+    stdout, = cli '--help'
+    expect(stdout).to include('multi-view TUI')
+    expect(stdout).to include('Ctrl+Space')
+  end
+
+  it 'prints the application version' do
+    stdout, = cli '--version'
+    expect(stdout.strip).to eq('0.1.0')
   end
 end

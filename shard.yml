@@ -1,9 +1,19 @@
 ---
 name: interms.test.multiple_views
-version: 0.0.0
+version: 0.1.0
 authors:
 - Anatoly Chernov <chertoly@gmail.com>
 targets:
+  interms.test.multiple_views.activity:
+    main: src/bin/interms.test.multiple_views.activity.cr
   interms.test.multiple_views:
     main: src/bin/interms.test.multiple_views.cr
-crystal: ">= 1.20.3"
+  interms.test.multiple_views.details:
+    main: src/bin/interms.test.multiple_views.details.cr
+  interms.test.multiple_views.overview:
+    main: src/bin/interms.test.multiple_views.overview.cr
+dependencies:
+  interms:
+    github: ch1c0t/interms
+    branch: feature/headless-terminal-api
+crystal: ">= 1.22.0"
