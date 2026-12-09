@@ -14,7 +14,9 @@ class Launcher
   private def companion_executable(name : String) : String
     current_executable = Process.find_executable(@program_name) || File.expand_path(@program_name)
     path = File.join(File.dirname(current_executable), name)
-    raise "View executable is missing or not executable: #{path}" unless File.executable?(path)
+    unless File.file?(path) && File.info(path).executable?
+      raise "View executable is missing or not executable: #{path}"
+    end
     path
   end
 end
@@ -80,7 +82,7 @@ class View
       when '+'
         @detail_value += 1
       when '-'
-        @detail_value = {@detail_value - 1, 0}.max
+        @detail_value = @detail_value > 0 ? @detail_value - 1 : 0
       when 'd'
         @show_details = !@show_details
       end
