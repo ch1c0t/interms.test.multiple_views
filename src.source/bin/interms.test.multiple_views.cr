@@ -1,0 +1,1 @@
+puts "interms.test.multiple_views is made with Crystal."

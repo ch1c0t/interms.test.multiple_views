@@ -1,0 +1,9 @@
+---
+name: interms.test.multiple_views
+version: 0.0.0
+authors:
+- Anatoly Chernov <chertoly@gmail.com>
+targets:
+  interms.test.multiple_views:
+    main: src/bin/interms.test.multiple_views.cr
+crystal: ">= 1.20.3"
