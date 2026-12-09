@@ -17,7 +17,7 @@ module MultipleViews
     private def companion_executable(name : String) : String
       current_executable = Process.find_executable(@program_name) || File.expand_path(@program_name)
       path = File.join(File.dirname(current_executable), name)
-      unless File.file?(path) && File.info(path).executable?
+      unless Process.find_executable(path)
         raise "View executable is missing or not executable: #{path}"
       end
       path
